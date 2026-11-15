@@ -207,9 +207,10 @@ class ZapModEngine {
                     $webReq.UserAgent   = $req.UserAgent
                     $webReq.ContentType = $req.ContentType
                     
-                    # --- CORREÇÃO AQUI: Força o host correto para o servidor Lovable ---
-                    $webReq.Host        = $this.NewHost 
-                    # ------------------------------------------------------------------
+                    # Se for Liveflow, ajusta o Host para o servidor Lovable. Caso contrário, mantém o padrão original.
+                    if ($reqHost -eq "api.liveflow.pro") {
+                        $webReq.Host = $this.NewHost
+                    }
 
                     foreach ($hName in $req.Headers.AllKeys) {
                         # Filtra headers que o .NET gerencia automaticamente ou que devem ser substituídos
