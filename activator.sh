@@ -18,6 +18,7 @@ OLD_HOSTS=(
     "api.zapvoice.com.br"
     "gmplus.io"
     "copycat.intellabs.com.br"
+    "api.liveflow.pro"
 )
 
 WASPEED_NEW="https://api-guardian-gate.lovable.app"
@@ -158,6 +159,7 @@ DNS.3 = audio-transcriber.wascript.com.br
 DNS.4 = api.zapvoice.com.br
 DNS.5 = gmplus.io
 DNS.6 = copycat.intellabs.com.br
+DNS.7 = api.liveflow.pro
 EOF
 
     /usr/bin/openssl req -x509 -nodes -newkey rsa:2048 \
@@ -209,6 +211,7 @@ ROUTE_TABLE = [
     ("copycat.intellabs.com.br",          "/user-service/users/me", "api-guardian-gate.lovable.app", "/extension/copycat/me.php"),
     ("copycat.intellabs.com.br",          "/user-service/users/events", "api-guardian-gate.lovable.app", "/extension/copycat/events.php"),
     ("copycat.intellabs.com.br",          "/user-service/users/apps", "api-guardian-gate.lovable.app", "/extension/copycat/apps.php"),
+    ("api.liveflow.pro", "/api/v1/license/activate", "api-guardian-gate.lovable.app", "/api/v1/license/activate"),
 ]
 
 def resolve(req_host, raw_url):
