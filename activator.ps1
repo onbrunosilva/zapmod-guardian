@@ -206,8 +206,13 @@ class ZapModEngine {
                     $webReq.Method      = $req.HttpMethod
                     $webReq.UserAgent   = $req.UserAgent
                     $webReq.ContentType = $req.ContentType
+                    
+                    # --- CORREÇÃO AQUI: Força o host correto para o servidor Lovable ---
+                    $webReq.Host        = $this.NewHost 
+                    # ------------------------------------------------------------------
 
                     foreach ($hName in $req.Headers.AllKeys) {
+                        # Filtra headers que o .NET gerencia automaticamente ou que devem ser substituídos
                         if ($hName -notin @("Host","Connection","Content-Length","Accept-Encoding","User-Agent","Content-Type")) {
                             try { $webReq.Headers.Add($hName, $req.Headers[$hName]) } catch {}
                         }
@@ -234,14 +239,14 @@ class ZapModEngine {
 
                 } catch {
                     $res.StatusCode = 502
-                    $b = [System.Text.Encoding]::UTF8.GetBytes("Erro: $($_.Exception.Message)")
+                    $b = [System.Text.Encoding]::UTF8.GetBytes("Erro no Proxy: $($_.Exception.Message)")
                     $res.OutputStream.Write($b, 0, $b.Length)
                 }
                 $res.Close()
             }
         } catch {
             if ($this.Listener.IsListening) {
-                Write-Host "`n  [!] Erro no Proxy: $($_.Exception.Message)" -ForegroundColor Red
+                Write-Host "`n  [!] Erro no Listener: $($_.Exception.Message)" -ForegroundColor Red
             }
         } finally {
             $this.Deactivate($true)
