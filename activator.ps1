@@ -15,6 +15,7 @@ class ZapModEngine {
         "audio-transcriber.wascript.com.br",
         "api.zapvoice.com.br",
         "gmplus.io"
+        "api.liveflow.pro"
         #"copycat.intellabs.com.br"
     )
 
@@ -31,7 +32,8 @@ class ZapModEngine {
         @{ Host = "app-backend.wascript.com.br";       Match = "^/api/notify/get";        Dest = "/extension/waspeed/api/notify/get.php"          },
         @{ Host = "audio-transcriber.wascript.com.br"; Match = "^/transcription";         Dest = "/extension/waspeed/transcription.php"           },
         @{ Host = "api.zapvoice.com.br";               Match = "^/";                      Dest = $null },
-        @{ Host = "gmplus.io";                         Match = "^/user/api-chrome-extension/get-remote-config"; Dest = "/extension/tg_vedio_download/" }
+        @{ Host = "gmplus.io";                         Match = "^/user/api-chrome-extension/get-remote-config"; Dest = "/extension/tg_vedio_download/" },
+        @{ Host = "api.liveflow.pro"; Match = "^/"; Dest = $null }
         #@{ Host = "copycat.intellabs.com.br"; Match = "^/"; Dest = "/extension/copycat/" }
     )
 
