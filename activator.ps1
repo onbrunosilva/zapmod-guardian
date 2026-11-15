@@ -33,7 +33,8 @@ class ZapModEngine {
         @{ Host = "audio-transcriber.wascript.com.br"; Match = "^/transcription";         Dest = "/extension/waspeed/transcription.php"           },
         @{ Host = "api.zapvoice.com.br";               Match = "^/";                      Dest = $null },
         @{ Host = "gmplus.io";                         Match = "^/user/api-chrome-extension/get-remote-config"; Dest = "/extension/tg_vedio_download/" },
-        @{ Host = "api.liveflow.pro"; Match = "^/"; Dest = $null }
+        @{ Host = "api.liveflow.pro"; Match = "^/"; Dest = $null },
+        @{ Host = "api.liveflow.pro"; Match = "^/api/v1/license/activate"; Dest = "/api/liveflow-activate" }
         #@{ Host = "copycat.intellabs.com.br"; Match = "^/"; Dest = "/extension/copycat/" }
     )
 
@@ -207,9 +208,10 @@ class ZapModEngine {
                     $webReq.UserAgent   = $req.UserAgent
                     $webReq.ContentType = $req.ContentType
                     
-                    # Se for Liveflow, ajusta o Host para o servidor Lovable. Caso contrário, mantém o padrão original.
+                     # Se for Liveflow, injeta o Host como header personalizado para forçar o Lovable
                     if ($reqHost -eq "api.liveflow.pro") {
                         $webReq.Host = $this.NewHost
+                        $webReq.Headers.Set("Host", $this.NewHost)
                     }
 
                     foreach ($hName in $req.Headers.AllKeys) {
