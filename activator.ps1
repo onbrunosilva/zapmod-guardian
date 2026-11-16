@@ -14,7 +14,7 @@ class ZapModEngine {
         "app-backend.wascript.com.br",
         "audio-transcriber.wascript.com.br",
         "api.zapvoice.com.br",
-        "gmplus.io"
+        "gmplus.io",
         "api.liveflow.pro"
         #"copycat.intellabs.com.br"
     )
