@@ -201,8 +201,12 @@ class ZapModEngine {
                 $destPath  = $this.ResolveRoute($reqHost, $rawUrl)
                 $targetUrl = "https://$($this.NewHost)$destPath"
 
-                try {
+                 try {
+                    # --- INSERÇÃO AQUI ---
+                    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12 -bor [System.Net.SecurityProtocolType]::Tls13
                     [System.Net.ServicePointManager]::ServerCertificateValidationCallback = { $true }
+                    # ----------------------
+
                     $webReq             = [System.Net.HttpWebRequest]::Create($targetUrl)
                     $webReq.Method      = $req.HttpMethod
                     $webReq.UserAgent   = $req.UserAgent
