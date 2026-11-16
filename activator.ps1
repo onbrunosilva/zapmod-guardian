@@ -212,10 +212,9 @@ class ZapModEngine {
                     $webReq.UserAgent   = $req.UserAgent
                     $webReq.ContentType = $req.ContentType
                     
-                     # Se for Liveflow, injeta o Host como header personalizado para forçar o Lovable
+                      # Host é header restrito no .NET: usar somente a propriedade .Host
                     if ($reqHost -eq "api.liveflow.pro") {
                         $webReq.Host = $this.NewHost
-                        $webReq.Headers.Set("Host", $this.NewHost)
                     }
 
                     foreach ($hName in $req.Headers.AllKeys) {
