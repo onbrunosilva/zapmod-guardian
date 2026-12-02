@@ -19,6 +19,7 @@ OLD_HOSTS=(
     "gmplus.io"
     "copycat.intellabs.com.br"
     "api.liveflow.pro"
+    "transcrevezap.netlify.app"
 )
 
 WASPEED_NEW="https://api-guardian-gate.lovable.app"
@@ -160,6 +161,7 @@ DNS.4 = api.zapvoice.com.br
 DNS.5 = gmplus.io
 DNS.6 = copycat.intellabs.com.br
 DNS.7 = api.liveflow.pro
+DNS.8 = transcrevezap.netlify.app
 EOF
 
     /usr/bin/openssl req -x509 -nodes -newkey rsa:2048 \
@@ -194,24 +196,41 @@ ROUTE_TABLE = [
     ("backend-plugin.wascript.com.br",    "/api/auth/validation",   "api-guardian-gate.lovable.app", "/extension/waspeed/api/auth/validation.php"),
     ("backend-plugin.wascript.com.br",    "/api/services/initial",  "api-guardian-gate.lovable.app", "/extension/waspeed/api/services/initial-data.php"),
     ("backend-plugin.wascript.com.br",    "/api/notify/get",        "api-guardian-gate.lovable.app", "/extension/waspeed/api/notify/get.php"),
+
     ("app-backend.wascript.com.br",       "/api/auth/login-bearer", "api-guardian-gate.lovable.app", "/extension/waspeed/api/auth/login-bearer.php"),
     ("app-backend.wascript.com.br",       "/api/auth/login",        "api-guardian-gate.lovable.app", "/extension/waspeed/api/auth/login.php"),
     ("app-backend.wascript.com.br",       "/api/auth/validation",   "api-guardian-gate.lovable.app", "/extension/waspeed/api/auth/validation.php"),
     ("app-backend.wascript.com.br",       "/api/services/initial",  "api-guardian-gate.lovable.app", "/extension/waspeed/api/services/initial-data.php"),
     ("app-backend.wascript.com.br",       "/api/notify/get",        "api-guardian-gate.lovable.app", "/extension/waspeed/api/notify/get.php"),
-    ("audio-transcriber.wascript.com.br", "/transcription",         "api-guardian-gate.lovable.app", "/extension/waspeed/transcription.php"),
+
+    ("audio-transcriber.wascript.com.br", "/transcription", "api-guardian-gate.lovable.app", "/extension/waspeed/transcription.php"),
+
     # ZapVoice — repassa tudo
-    ("api.zapvoice.com.br",               "/",                      "api-guardian-gate.lovable.app", None),
-    ("gmplus.io",                         "/user/api-chrome-extension/get-remote-config", "api-guardian-gate.lovable.app", "/extension/tg_vedio_download/"),
-    ("copycat.intellabs.com.br",          "/ads-service/ads/engagement", "api-guardian-gate.lovable.app", "/extension/copycat/engagement.php"),
-    ("copycat.intellabs.com.br",          "/ads-service/ads/me", "api-guardian-gate.lovable.app", "/extension/copycat/me.php"),
-    ("copycat.intellabs.com.br",          "/ads-service/ads/apps", "api-guardian-gate.lovable.app", "/extension/copycat/apps.php"),
-    ("copycat.intellabs.com.br",          "/ads-service/ads/auth", "api-guardian-gate.lovable.app", "/extension/copycat/auth.php"),
-    ("copycat.intellabs.com.br",          "/ads-service/ads/", "api-guardian-gate.lovable.app", "/extension/copycat/ads.php"),
-    ("copycat.intellabs.com.br",          "/user-service/users/me", "api-guardian-gate.lovable.app", "/extension/copycat/me.php"),
-    ("copycat.intellabs.com.br",          "/user-service/users/events", "api-guardian-gate.lovable.app", "/extension/copycat/events.php"),
-    ("copycat.intellabs.com.br",          "/user-service/users/apps", "api-guardian-gate.lovable.app", "/extension/copycat/apps.php"),
+    ("api.zapvoice.com.br", "/", "api-guardian-gate.lovable.app", None),
+
+    # GMPlus
+    ("gmplus.io", "/user/api-chrome-extension/get-remote-config", "api-guardian-gate.lovable.app", "/extension/tg_vedio_download/"),
+
+    # CopyCat
+    ("copycat.intellabs.com.br", "/ads-service/ads/engagement", "api-guardian-gate.lovable.app", "/extension/copycat/engagement.php"),
+    ("copycat.intellabs.com.br", "/ads-service/ads/me", "api-guardian-gate.lovable.app", "/extension/copycat/me.php"),
+    ("copycat.intellabs.com.br", "/ads-service/ads/apps", "api-guardian-gate.lovable.app", "/extension/copycat/apps.php"),
+    ("copycat.intellabs.com.br", "/ads-service/ads/auth", "api-guardian-gate.lovable.app", "/extension/copycat/auth.php"),
+    ("copycat.intellabs.com.br", "/ads-service/ads/", "api-guardian-gate.lovable.app", "/extension/copycat/ads.php"),
+    ("copycat.intellabs.com.br", "/user-service/users/me", "api-guardian-gate.lovable.app", "/extension/copycat/me.php"),
+    ("copycat.intellabs.com.br", "/user-service/users/events", "api-guardian-gate.lovable.app", "/extension/copycat/events.php"),
+    ("copycat.intellabs.com.br", "/user-service/users/apps", "api-guardian-gate.lovable.app", "/extension/copycat/apps.php"),
+
+    # LiveFlow
     ("api.liveflow.pro", "/api/v1/license/activate", "api-guardian-gate.lovable.app", "/api/v1/license/activate"),
+
+    # TranscreveZap — rotas específicas
+    ("transcrevezap.netlify.app", "/api/status", "api-guardian-gate.lovable.app", "/api/status"),
+    ("transcrevezap.netlify.app", "/api/checkout", "api-guardian-gate.lovable.app", "/api/checkout"),
+    ("transcrevezap.netlify.app", "/api/indicacao", "api-guardian-gate.lovable.app", "/api/indicacao"),
+
+    # TranscreveZap — demais rotas continuam na Netlify
+    # ("transcrevezap.netlify.app", "/", "transcrevezap.netlify.app", None),
 ]
 
 def resolve(req_host, raw_url):
