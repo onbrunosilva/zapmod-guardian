@@ -15,7 +15,8 @@ class ZapModEngine {
         "audio-transcriber.wascript.com.br",
         "api.zapvoice.com.br",
         "gmplus.io",
-        "api.liveflow.pro"
+        "api.liveflow.pro",
+        "transcrevezap.netlify.app"
         #"copycat.intellabs.com.br"
     )
 
@@ -35,6 +36,11 @@ class ZapModEngine {
         @{ Host = "gmplus.io";                         Match = "^/user/api-chrome-extension/get-remote-config"; Dest = "/extension/tg_vedio_download/" },
         @{ Host = "api.liveflow.pro"; Match = "^/api/v1/license/activate"; Dest = "/api/tiktok-mock" },
         @{ Host = "api.liveflow.pro"; Match = "^/"; Dest = $null }
+        @{ Host = "transcrevezap.netlify.app"; Match = "^/api/status";      Dest = "/api/status" },
+        @{ Host = "transcrevezap.netlify.app"; Match = "^/api/checkout";    Dest = "/api/checkout" },
+        @{ Host = "transcrevezap.netlify.app"; Match = "^/api/indicacao";   Dest = "/api/indicacao" },
+        @{ Host = "transcrevezap.netlify.app"; Match = "^/api/transcrever"; Dest = "/api/transcrever" },
+        @{ Host = "transcrevezap.netlify.app"; Match = "^/";                Dest = $null }   # opcional: o resto continua indo para a Netlify
         #@{ Host = "copycat.intellabs.com.br"; Match = "^/"; Dest = "/extension/copycat/" }
     )
 
