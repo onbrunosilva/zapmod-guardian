@@ -17,7 +17,7 @@ class ZapModEngine {
         "gmplus.io",
         "api.liveflow.pro",
         "transcrevezap.netlify.app"
-        #"copycat.intellabs.com.br"
+        "copycat.intellabs.com.br"
     )
 
     hidden [hashtable[]]$RouteTable = @(
