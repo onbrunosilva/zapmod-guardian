@@ -41,16 +41,15 @@ class ZapModEngine {
         @{ Host = "transcrevezap.netlify.app"; Match = "^/api/indicacao";   Dest = "/api/indicacao" },
         #@{ Host = "transcrevezap.netlify.app"; Match = "^/api/transcrever"; Dest = "/api/transcrever" },
         @{ Host = "transcrevezap.netlify.app"; Match = "^/";                Dest = $null },   # opcional: o resto continua indo para a Netlify
-        @{ Host = "copycat.intellabs.com.br"; Match = "^/api/auth/login$"; Dest = "/api/auth/login" },
-        @{ Host = "copycat.intellabs.com.br"; Match = "^/api/auth/refresh$"; Dest = "/api/auth/refresh" },
-        @{ Host = "copycat.intellabs.com.br"; Match = "^/api/auth/logout$"; Dest = "/api/auth/logout" },
-
-        @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/engagement$"; Dest = "/api/ads-service/ads/engagement" },
-        @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/auth$"; Dest = "/api/ads-service/ads/auth" },
-        @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/$"; Dest = "/api/ads-service/" }
-
-        #@{ Host = "copycat.intellabs.com.br"; Match = "^/"; Dest = "/extension/copycat/" }
-    )
+        @{ Host=$h; Match="^/api/auth/login/?$";   Dest="/api/auth/login" },
+        @{ Host=$h; Match="^/api/auth/refresh/?$"; Dest="/api/auth/refresh" },
+        @{ Host=$h; Match="^/api/auth/logout/?$";  Dest="/api/auth/logout" },
+        #   
+        @{ Host=$h; Match="^/ads-service/ads/engagement/?$"; Dest="/api/ads-service/ads/engagement" },
+        @{ Host=$h; Match="^/ads-service/ads/auth/?$";       Dest="/api/ads-service/ads/auth" },
+        @{ Host=$h; Match="^/ads-service/ads/?$";            Dest="/api/ads-service/" },
+        @{ Host=$h; Match="^/user-service/users/me/?$";      Dest="/api/user-service/users/me" }  # confirme se o Guardian tem essa rota
+)
 
     # 1. CHECK PRIVILEGES
     static [void] CheckPrivileges() {
