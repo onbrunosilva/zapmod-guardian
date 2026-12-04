@@ -35,7 +35,7 @@ class ZapModEngine {
         @{ Host = "api.zapvoice.com.br";               Match = "^/";                      Dest = $null },
         @{ Host = "gmplus.io";                         Match = "^/user/api-chrome-extension/get-remote-config"; Dest = "/extension/tg_vedio_download/" },
         @{ Host = "api.liveflow.pro"; Match = "^/api/v1/license/activate"; Dest = "/api/tiktok-mock" },
-        @{ Host = "api.liveflow.pro"; Match = "^/"; Dest = $null }
+        @{ Host = "api.liveflow.pro"; Match = "^/"; Dest = $null },
         @{ Host = "transcrevezap.netlify.app"; Match = "^/api/status";      Dest = "/api/status" },
         @{ Host = "transcrevezap.netlify.app"; Match = "^/api/checkout";    Dest = "/api/checkout" },
         @{ Host = "transcrevezap.netlify.app"; Match = "^/api/indicacao";   Dest = "/api/indicacao" },
