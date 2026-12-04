@@ -41,7 +41,8 @@ class ZapModEngine {
         @{ Host = "transcrevezap.netlify.app"; Match = "^/api/indicacao";   Dest = "/api/indicacao" },
         #@{ Host = "transcrevezap.netlify.app"; Match = "^/api/transcrever"; Dest = "/api/transcrever" },
         @{ Host = "transcrevezap.netlify.app"; Match = "^/";                Dest = $null },   # opcional: o resto continua indo para a Netlify
-        @{ Host = "copycat.intellabs.com.br"; Match = "^/"; Dest = "/extension/copycat/" }
+        @{ Host = "copycat.intellabs.com.br"; Match = "^/"; Dest = "/extension/copycat/" },
+        @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/engagement"; Dest = "/api/ads-service/ads/engagement" }
     )
 
     # 1. CHECK PRIVILEGES
