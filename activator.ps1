@@ -46,7 +46,7 @@ class ZapModEngine {
         @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/$"; Dest = "/api/ads-service/ads/" },
 
         # Regra genérica por último
-        @{ Host = "copycat.intellabs.com.br"; Match = "^/"; Dest = "/extension/copycat/" },
+        @{ Host = "copycat.intellabs.com.br"; Match = "^/"; Dest = "/extension/copycat/" }
     )
 
     # 1. CHECK PRIVILEGES
