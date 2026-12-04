@@ -16,7 +16,7 @@ class ZapModEngine {
         "api.zapvoice.com.br",
         "gmplus.io",
         "api.liveflow.pro",
-        "transcrevezap.netlify.app"
+        "transcrevezap.netlify.app",
         "copycat.intellabs.com.br"
     )
 
