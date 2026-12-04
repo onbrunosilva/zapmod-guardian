@@ -41,11 +41,14 @@ class ZapModEngine {
         @{ Host = "transcrevezap.netlify.app"; Match = "^/api/indicacao";   Dest = "/api/indicacao" },
         #@{ Host = "transcrevezap.netlify.app"; Match = "^/api/transcrever"; Dest = "/api/transcrever" },
         @{ Host = "transcrevezap.netlify.app"; Match = "^/";                Dest = $null },   # opcional: o resto continua indo para a Netlify
+        @{ Host = "copycat.intellabs.com.br"; Match = "^/api/auth/login$"; Dest = "/api/auth/login" },
+        @{ Host = "copycat.intellabs.com.br"; Match = "^/api/auth/refresh$"; Dest = "/api/auth/refresh" },
+        @{ Host = "copycat.intellabs.com.br"; Match = "^/api/auth/logout$"; Dest = "/api/auth/logout" },
+
         @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/engagement$"; Dest = "/api/ads-service/ads/engagement" },
         @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/auth$"; Dest = "/api/ads-service/ads/auth" },
-        @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/$"; Dest = "/api/ads-service/ads/" },
+        @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/$"; Dest = "/api/ads-service/" },
 
-        # Regra genérica por último
         @{ Host = "copycat.intellabs.com.br"; Match = "^/"; Dest = "/extension/copycat/" }
     )
 
