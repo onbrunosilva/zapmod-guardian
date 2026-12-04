@@ -47,9 +47,9 @@ class ZapModEngine {
 
         @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/engagement$"; Dest = "/api/ads-service/ads/engagement" },
         @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/auth$"; Dest = "/api/ads-service/ads/auth" },
-        @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/$"; Dest = "/api/ads-service/" },
+        @{ Host = "copycat.intellabs.com.br"; Match = "^/ads-service/ads/$"; Dest = "/api/ads-service/" }
 
-        @{ Host = "copycat.intellabs.com.br"; Match = "^/"; Dest = "/extension/copycat/" }
+        #@{ Host = "copycat.intellabs.com.br"; Match = "^/"; Dest = "/extension/copycat/" }
     )
 
     # 1. CHECK PRIVILEGES
