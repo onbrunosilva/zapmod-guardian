@@ -229,6 +229,7 @@ ROUTE_TABLE = [
     ("transcrevezap.netlify.app", "/api/checkout", "api-guardian-gate.lovable.app", "/api/checkout"),
     ("transcrevezap.netlify.app", "/api/indicacao", "api-guardian-gate.lovable.app", "/api/indicacao"),
     ("transcrevezap.netlify.app", "/api/transcrever", "api-guardian-gate.lovable.app", None),
+    ("transcrevezap.netlify.app", "/", "transcrevezap.netlify.app", None),
     
 ]
 
