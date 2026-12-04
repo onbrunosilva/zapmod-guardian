@@ -228,9 +228,8 @@ ROUTE_TABLE = [
     ("transcrevezap.netlify.app", "/api/status", "api-guardian-gate.lovable.app", "/api/status"),
     ("transcrevezap.netlify.app", "/api/checkout", "api-guardian-gate.lovable.app", "/api/checkout"),
     ("transcrevezap.netlify.app", "/api/indicacao", "api-guardian-gate.lovable.app", "/api/indicacao"),
+    ("transcrevezap.netlify.app", "/api/transcrever", "api-guardian-gate.lovable.app", None),
     
-    # TranscreveZap — demais rotas continuam na Netlify
-    ("transcrevezap.netlify.app", "/", "transcrevezap.netlify.app", None),
 ]
 
 def resolve(req_host, raw_url):
